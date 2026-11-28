@@ -1,0 +1,15 @@
+{
+  "name": "english-words",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mac + iPhone synchronized English vocabulary push learning app",
+  "scripts": {
+    "install:all": "npm --prefix apps/desktop install && npm --prefix apps/mobile-web install",
+    "dev:desktop": "npm --prefix apps/desktop start",
+    "package:desktop": "npm --prefix apps/desktop run package",
+    "make:desktop": "npm --prefix apps/desktop run make",
+    "dev:mobile": "npm --prefix apps/mobile-web run dev",
+    "build:mobile": "npm --prefix apps/mobile-web run build",
+    "vapid:generate": "node scripts/generate-vapid.mjs"
+  }
+}

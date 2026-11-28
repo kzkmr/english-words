@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+vapid.json
+docs/
+config.txt
+
+# Build outputs
+dist/
+out/
+.vite/
+
+# OS & Logs
+.DS_Store
+*.log
+npm-debug.log*
+
+# Supabase local temp
+supabase/.temp/
+
+docs/

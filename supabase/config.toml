@@ -1,0 +1,4 @@
+project_id = "english-words"
+
+[functions.dispatch-notifications]
+verify_jwt = false
