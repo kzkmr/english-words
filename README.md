@@ -122,4 +122,15 @@ export PATH="/Users/miurakazuki/.nodebrew/current/bin:$PATH"
 npm run package:desktop
 ```
 
-生成された `apps/desktop/out/English Words-darwin-arm64/English Words.app` を `/Applications` フォルダへコピーして起動すると、次回 Mac ログイン時からメニューバー（`En`）に自動常駐します。
+生成された `apps/desktop/out/English Words-darwin-arm64/English Words.app` を `/Applications` フォルダへ**移動**し、`out/` フォルダを削除します。
+
+```bash
+# 既にインストール済みの場合は、先にメニューバーの「En」→「English Words を終了」で終了しておく
+rm -rf "/Applications/English Words.app"
+mv "apps/desktop/out/English Words-darwin-arm64/English Words.app" /Applications/
+rm -rf apps/desktop/out
+```
+
+`/Applications/English Words.app` を起動すると、次回 Mac ログイン時からメニューバー（`En`）に自動常駐します。
+
+> **注意**：`out/` 内のアプリを残したままにすると、同じ名前のアプリが2つ存在する状態になり、Spotlight などで「English Words」が2件表示されます。`out/` は `npm run package:desktop` でいつでも再生成できるため、移動後は削除してください。
