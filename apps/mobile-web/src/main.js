@@ -9,6 +9,7 @@ import {
   subscribeWebPush,
   unsubscribeWebPush,
 } from './push.js';
+import { SPEAKER_SVG, speakWord } from './speech.js';
 
 const STORAGE_CONFIG_KEY = 'ew_mobile_config_v1';
 
@@ -80,6 +81,11 @@ function loadConfig() {
 
 function saveConfig(config) {
   localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(config));
+}
+
+// 英単語の文字＋🔊アイコンをタップで発音するボタン
+function speakButtonHtml(word) {
+  return `<button type="button" class="speak-btn" data-speak-text="${escapeHtml(word)}" aria-label="${escapeHtml(word)}（タップで発音）"><span class="speak-word">${escapeHtml(word)}</span>${SPEAKER_SVG}</button>`;
 }
 
 function hourOptions(selected) {
@@ -475,7 +481,7 @@ function renderLatestTab() {
                       aria-label="${item.is_mastered ? '学習中に戻す' : '覚えた'}"
                     >${CHECK_SVG}</button>
                     <div class="word-lines">
-                      <div class="word-en">${escapeHtml(item.word)}</div>
+                      <div class="word-en">${speakButtonHtml(item.word)}</div>
                       <div class="word-ja">${escapeHtml(item.meaning)}</div>
                     </div>
                   </li>
@@ -613,7 +619,7 @@ function renderListAndSettingsTab() {
                         data-mastered="${item.is_mastered ? 'true' : 'false'}"
                       >${CHECK_SVG}</button>
                       <div class="word-lines">
-                        <div class="word-en">${escapeHtml(item.word)}</div>
+                        <div class="word-en">${speakButtonHtml(item.word)}</div>
                         <div class="word-ja">${escapeHtml(item.meaning)}</div>
                       </div>
                       <button type="button" class="btn btn-sm btn-danger" data-delete-id="${escapeHtml(item.id)}">削除</button>
@@ -691,6 +697,13 @@ function bindAppEvents() {
   root.querySelectorAll('[data-toggle-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
       toggleMastered(btn.dataset.toggleId, btn.dataset.mastered !== 'true');
+    });
+  });
+
+  // iOS は発音にタップ操作が必須のため、click の処理内で直接読み上げる
+  root.querySelectorAll('[data-speak-text]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      speakWord(btn.dataset.speakText);
     });
   });
 

@@ -201,6 +201,48 @@ body {
   text-decoration: line-through;
 }
 
+/* 英単語（文字＋🔊アイコン）をタップで発音 */
+.speak-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  /* 見た目の位置は変えずに、タップできる範囲だけ広げる */
+  margin: -6px -10px -6px 0;
+  padding: 6px 10px 6px 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.speak-word {
+  min-width: 0;
+}
+
+.speak-icon {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  transition: color 120ms ease, transform 120ms ease;
+}
+
+.speak-btn:active .speak-icon {
+  color: var(--accent);
+  transform: scale(0.85);
+}
+
+/* inline-flex のボタン内には親の取り消し線が届かないため個別に指定 */
+.word-card.is-mastered .speak-word {
+  text-decoration: line-through;
+}
+
 /* Forms & Buttons */
 
 .stack {

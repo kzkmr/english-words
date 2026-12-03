@@ -1,3 +1,5 @@
+import { SPEAKER_SVG, speakWord } from './speech.js';
+
 const CHECK_SVG = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
   <path d="M2.2 6.2L4.8 8.8L9.8 3.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
@@ -188,7 +190,14 @@ export async function mountManagerView(root) {
                           title="${item.is_mastered ? '学習中に戻す' : '覚えた（今後通知しない）'}"
                         >${CHECK_SVG}</button>
                         <div class="word-content">
-                          <div class="word-en">${escapeHtml(item.word)}</div>
+                          <div class="word-en">
+                            <button
+                              type="button"
+                              class="speak-btn"
+                              data-speak-text="${escapeHtml(item.word)}"
+                              title="クリックで発音"
+                            ><span class="speak-word">${escapeHtml(item.word)}</span>${SPEAKER_SVG}</button>
+                          </div>
                           <div class="word-ja">${escapeHtml(item.meaning)}</div>
                         </div>
                         <div class="word-meta">
@@ -470,6 +479,13 @@ export async function mountManagerView(root) {
         } catch (err) {
           showToast(err.message || '更新に失敗しました', true);
         }
+      });
+    });
+
+    // Pronunciation
+    root.querySelectorAll('[data-speak-text]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        speakWord(btn.dataset.speakText);
       });
     });
 
