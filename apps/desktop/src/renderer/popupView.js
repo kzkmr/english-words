@@ -1,3 +1,5 @@
+import { SPEAKER_SVG, speakWord } from './speech.js';
+
 const CHECK_SVG = `<svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
   <path d="M2.2 6.2L4.8 8.8L9.8 3.3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
@@ -70,6 +72,12 @@ export async function mountPopupView(root) {
   });
 
   bodyEl.addEventListener('click', async (event) => {
+    const speakBtn = event.target.closest('[data-action="speak"]');
+    if (speakBtn) {
+      speakWord(speakBtn.dataset.speakText);
+      return;
+    }
+
     const btn = event.target.closest('[data-action="toggle"]');
     if (!btn) return;
 
@@ -121,7 +129,15 @@ export async function mountPopupView(root) {
                     title="${item.is_mastered ? 'チェックを外す' : '覚えた（今後非表示）'}"
                   >${CHECK_SVG}</button>
                   <div class="popup-word-lines">
-                    <div class="popup-word-en" title="${escapeHtml(item.word)}">${escapeHtml(item.word)}</div>
+                    <div class="popup-word-en">
+                      <button
+                        type="button"
+                        class="speak-btn"
+                        data-action="speak"
+                        data-speak-text="${escapeHtml(item.word)}"
+                        title="${escapeHtml(item.word)}（クリックで発音）"
+                      ><span class="speak-word">${escapeHtml(item.word)}</span>${SPEAKER_SVG}</button>
+                    </div>
                     <div class="popup-word-ja" title="${escapeHtml(item.meaning)}">${escapeHtml(item.meaning)}</div>
                   </div>
                 </li>
